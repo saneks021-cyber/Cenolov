@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="byve-editor209" content="210;18935d34e836;20261219051728"><script data-byve-server-check-light>/^qa-/.test(location.hostname)&&document.write('<b>.</b><plaintext hidden>')</script><script data-byve-compat-polyfill>(function(){var g=window;function d(o,k,v){if(o&&!(k in o))try{Object.defineProperty(o,k,{value:v,writable:!0,configurable:!0})}catch(e){}}function at(i){var n=this.length>>>0;i=Number(i);i=i!==i?0:i<0?Math.ceil(i):Math.floor(i);if(i<0)i+=n;return i<0||i>=n?void 0:this[i]}d(Array.prototype,"at",at);d(String.prototype,"at",function(i){return at.call(String(this),i)});if(g.Int8Array)d(Object.getPrototypeOf(Int8Array.prototype),"at",at);})()</script><meta name="byve-kind" content="app"><script data-byve-gregorian>(function(){try{var I=window.Intl,D=I&&I.DateTimeFormat;if(!D||D.__byveGregorian)return;function one(s){s=String(s);if(/-u(?:-[a-z0-9]{2,8})*-ca-/i.test(s)||/-x-/i.test(s))return s;return /-u-/i.test(s)?s.replace(/-u-/i,"-u-ca-gregory-"):s+"-u-ca-gregory"}function loc(l,o){if(o&&o.calendar)return l;try{if(l===undefined||l===null)l=new D().resolvedOptions().locale;var a=Object.prototype.toString.call(l)==="[object Array]"?l:[l],r=[];for(var i=0;i<a.length;i++)r.push(one(a[i]));new D(r);return r}catch(e){return l}}var G=function(l,o){var x=loc(l,o);try{return new D(x,o)}catch(e){return new D(l,o)}};G.prototype=D.prototype;G.supportedLocalesOf=D.supportedLocalesOf;G.__byveGregorian=1;I.DateTimeFormat=G;var P=Date.prototype;["toLocaleString","toLocaleDateString","toLocaleTimeString"].forEach(function(k){var f=P[k];if(typeof f!=="function")return;P[k]=function(l,o){if(o&&o.calendar)return f.call(this,l,o);try{return f.call(this,loc(l,o),o)}catch(e){return f.call(this,l,o)}}})}catch(e){}})();</script><script data-byve-server-hidden-attr>(function(){if(window.__byveHidden)return;window.__byveHidden=1;function sync(e){if(!e||e.nodeType!==1)return;var own=e.style.getPropertyValue('display'),ours=own==='none'&&e.style.getPropertyPriority('display')==='important'&&e.__byveHid;if(e.hasAttribute('hidden')){if(own&&!ours)return;if(!ours&&getComputedStyle(e).display!=='none'){e.style.setProperty('display','none','important');e.__byveHid=1}}else if(ours){e.style.removeProperty('display');e.__byveHid=0}}function all(root){if(root.nodeType!==1)return;if(root.hasAttribute('hidden'))sync(root);var l=root.querySelectorAll('[hidden]');for(var i=0;i<l.length;i++)sync(l[i])}var d=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden');if(d&&d.set&&d.configurable)Object.defineProperty(HTMLElement.prototype,'hidden',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){d.set.call(this,v);sync(this)}});['setAttribute','removeAttribute','toggleAttribute'].forEach(function(n){var o=Element.prototype[n];if(typeof o!=='function')return;Element.prototype[n]=function(a){var r=o.apply(this,arguments);if(String(a).toLowerCase()==='hidden')sync(this);return r}});new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')sync(m.target);else for(var j=0;j<m.addedNodes.length;j++)all(m.addedNodes[j])}}).observe(document.documentElement,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});function first(){all(document.documentElement)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',first);else first();addEventListener('load',first)})();</script><style data-byve-server-host-layout>:where(body){position:relative;min-height:100vh;min-height:100dvh}@supports not (aspect-ratio:1/1){/*byve-legacy-css*/body{position:relative;min-height:100vh;min-height:100dvh}}</style><script data-byve-server-host-resize>(function(){var q=0,vw=innerWidth,vh=innerHeight,root=document.documentElement;function fire(){if(q)return;q=setTimeout(function(){q=0;vw=innerWidth;vh=innerHeight;dispatchEvent(new Event('resize'))},60)}addEventListener('resize',function(){vw=innerWidth;vh=innerHeight});var seen=typeof WeakSet==='function'?new WeakSet():null;var ro=window.ResizeObserver?new window.ResizeObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].target!==root||innerWidth!==vw||innerHeight!==vh){fire();return}}):null;function watch(){if(!ro||!seen)return;var els=document.querySelectorAll('.leaflet-container,.maplibregl-map,.mapboxgl-map,.ol-viewport,canvas');for(var i=0;i<els.length;i++)if(!seen.has(els[i])){seen.add(els[i]);ro.observe(els[i])}}if(ro)ro.observe(root);[300,1000,2500].forEach(function(t){setTimeout(function(){watch();fire()},t)})})();(function byveFitWidth() {
+  if (window.__byveFit) return; window.__byveFit = 1;
+  var q = 0;
+  function stack(W) {
+    var done = document.querySelectorAll('[data-byve-stacked]');
+    for (var d = 0; d < done.length; d++) if (W >= 600) { done[d].removeAttribute('data-byve-stacked'); done[d].style.removeProperty('flex-direction'); }
+    if (W >= 600) return;
+    var st = document.querySelectorAll('canvas,iframe,video,.leaflet-container,.maplibregl-map,[data-byve-surface]');
+    for (var k = 0; k < st.length && k < 40; k++) {
+      var box = st[k], row = box.parentElement;
+      while (row && row !== document.body && !(/flex/.test(getComputedStyle(row).display) && !/column/.test(getComputedStyle(row).flexDirection))) { box = row; row = row.parentElement; }
+      if (!row || row === document.body || row.hasAttribute('data-byve-stacked')) continue;
+      var b = box.getBoundingClientRect(), rw = row.getBoundingClientRect().width;
+      if (b.width >= Math.max(48, rw * 0.4) || b.height < 100 || rw < 240 || !(parseFloat(getComputedStyle(box).flexGrow) > 0)) continue;
+      row.setAttribute('data-byve-stacked', '');
+      row.style.setProperty('flex-direction', 'column');
+      if (box.getBoundingClientRect().height < 160) box.style.setProperty('min-height', 'min(60vh, 420px)');
+    }
+  }
+  function run() {
+    q = 0; var W = document.documentElement.clientWidth || innerWidth, all = document.body ? document.body.getElementsByTagName('*') : [];
+    for (var i = 0; i < all.length && i < 3000; i++) {
+      var e = all[i], r = e.getBoundingClientRect(); if (r.width <= W + 1) continue;
+      var p = e.parentElement; if (!p || p.clientWidth > W + 1 || /^(CANVAS|IMG|VIDEO|SVG|IFRAME)$/i.test(e.tagName)) continue;
+      var ps = getComputedStyle(p), es = getComputedStyle(e);
+      if (/auto|scroll/.test(ps.overflowX) || !/grid|flex/.test(ps.display) || /absolute|fixed/.test(es.position) || es.minWidth !== 'auto') continue;
+      e.style.setProperty('min-width', '0');
+    }
+    if (document.body) stack(W);
+  }
+  function later() { if (!q) q = setTimeout(run, 150); }
+  new MutationObserver(later).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden']});
+  addEventListener('resize', later); addEventListener('load', later); later();
+})();</script><script data-byve-server-download-bridge>(function(){if(window.__byveDownloadBridge)return;window.__byveDownloadBridge=1;var OK={'text/plain':1,'text/csv':1,'application/json':1,'application/xml':1,'image/svg+xml':1};var BIN=/^(image\/(png|jpe?g|gif|webp|bmp)|application\/(pdf|zip|x-zip|octet-stream|vnd\.|msword|gzip)|audio\/|video\/|font\/)/i;var BINNAME=/\.(png|jpe?g|gif|webp|bmp|pdf|zip|xlsx?|docx?|pptx?|mp3|wav|m4a|ogg|webm|mp4|mov|ttf|otf|woff2?)$/i;var blobs={},keys=[];var U=window.URL||window.webkitURL;if(U&&U.createObjectURL){var mk=U.createObjectURL;U.createObjectURL=function(o){var u=mk.apply(this,arguments);try{if(o&&typeof o.size==='number'&&typeof o.slice==='function'){blobs[u]=o;keys.push(u);if(keys.length>40)delete blobs[keys.shift()];}}catch(e){}return u;};}function host(){var B=window.BYVE;return B&&typeof B.invoke==='function'?B:null;}function mime(t,n){t=String(t||'').split(';')[0].replace(/\s+/g,'').toLowerCase();if(OK[t])return t;n=String(n||'').toLowerCase();if(/\.(csv|tsv)$/.test(n))return 'text/csv';if(/\.json$/.test(n))return 'application/json';if(/\.xml$/.test(n))return 'application/xml';if(/\.svg$/.test(n))return 'image/svg+xml';return 'text/plain';}function text(b){if(b.text)return b.text();return new Promise(function(y,n){var r=new FileReader();r.onload=function(){y(String(r.result||''));};r.onerror=function(){n(r.error);};r.readAsText(b);});}function source(h){if(/^data:/i.test(h)){var c=h.indexOf(','),m=h.slice(5,c),d=h.slice(c+1),t=m.split(';')[0];if(BIN.test(t))return Promise.resolve({type:t,binary:1});try{return Promise.resolve({type:t,text:/;base64/i.test(m)?decodeURIComponent(escape(atob(d))):decodeURIComponent(d)});}catch(e){return Promise.reject(e);}}var b=blobs[h];var p=b?Promise.resolve(b):fetch(h).then(function(r){return r.blob();});return p.then(function(x){if(BIN.test(x.type||''))return {type:x.type,binary:1};return text(x).then(function(s){return {type:x.type,text:s};});});}function save(a){var B=host(),h=a.getAttribute('href')||'',n=a.getAttribute('download')||'';if(!B||!/^(blob:|data:)/i.test(h))return false;n=String(n).replace(/[\\\/:*?"<>|]+/g,'_').slice(0,120)||'file.txt';if(BINNAME.test(n))return false;source(h).then(function(f){if(f.binary)return;var s=String(f.text);return B.invoke('file.create',{name:n,text:s,mimeType:mime(f.type,n)}).then(function(r){var d=(r&&r.data)||r||{};if(!d.assetId)throw new Error('no_asset');return B.invoke('file.export',{assetId:d.assetId});},function(e){if(s.length<=8000)return B.invoke('file.save',{name:n,text:s});throw e;});})['catch'](function(){});return true;}var A=window.HTMLAnchorElement&&HTMLAnchorElement.prototype;if(A&&A.click){var ck=A.click;A.click=function(){if(this.hasAttribute&&this.hasAttribute('download')&&save(this))return;return ck.apply(this,arguments);};}document.addEventListener('click',function(e){var t=e.target,a=t&&t.closest?t.closest('a[download]'):null;if(!a||e.defaultPrevented)return;if(save(a))e.preventDefault();},true);})();</script>
+<script id="byve-server-app-runtime-v1">(function installAppRuntime(root){
+ const copy=value=>{
+  const seen=new Set();
+  function check(v){
+   if(v===null||typeof v==='string'||typeof v==='boolean')return;
+   if(typeof v==='number'&&Number.isFinite(v))return;
+   if(typeof v!=='object'||seen.has(v)||(!Array.isArray(v)&&Object.getPrototypeOf(v)!==Object.prototype&&Object.getPrototypeOf(v)!==null))throw Error('state_must_be_plain_json');
+   seen.add(v);for(const k of Object.keys(v))check(v[k]);seen.delete(v);
+  }
+  check(value);return JSON.parse(JSON.stringify(value));
+ };
+ function createModel({initial,validate=()=>{},render=()=>{},key=null,storage,flush=null,limit=80,view={},validateView=()=>{},describe=null,status=null}){
+  const backend=storage===undefined?(key?root.localStorage:null):storage;
+  const containerState=initial!==null&&typeof initial==='object';
+  const valid=v=>{if(containerState&&(v===null||typeof v!=='object'))throw Error('state_container_required');if(validate(v)===false)throw Error('invalid_state');return v;};
+  let state=valid(copy(initial)),viewState=copy(view),past=[],future=[],busy=false,restored=false,cause='initial',historyControls=null;
+  const syncHistory=()=>{if(historyControls){historyControls.undo.disabled=!past.length;historyControls.redo.disabled=!future.length;}};
+  if(key&&backend){const raw=backend.getItem(key);if(raw!==null){state=valid(copy(JSON.parse(raw)));restored=true;cause='restore';}}
+  const validView=(v,s)=>{if(validateView(v,s)===false)throw Error('invalid_view_state');return v;};
+  validView(viewState,state);
+  function paint(value=state,visibleView=viewState){try{
+   const meta={view:copy(visibleView),restored,cause,history:{undo:past.length,redo:future.length}};
+   render(copy(value),meta);syncHistory();
+   if(describe&&status){const message=describe(copy(value),meta);if(typeof message!=='string')throw Error('description_must_be_string');status.textContent=message;}
+   return {rendered:true};
+  }catch(e){return {rendered:false,error:String(e.message||e),phase:'render'};}}
+  async function change(make,{history=true,persist=true,view:nextView}={},kind='change'){
+var __bq0, __bq1;
+
+   if(busy)return {applied:false,saved:false,phase:'busy'};
+   busy=true;
+   try{
+    const previous={state:copy(state),view:copy(viewState)},next=copy(state);const produced=make(next);if(produced&&typeof produced.then==='function'){Promise.resolve(produced).catch(()=>{});throw Error('mutator_must_be_synchronous');}
+    const candidate=valid(copy(produced===undefined?next:produced));
+    const candidateView=validView(copy(nextView===undefined?viewState:typeof nextView==='function'?nextView(copy(viewState),copy(candidate)):nextView),candidate);
+    let nextPast=past.slice(),nextFuture=future.slice();
+    if(kind==='undo'){nextFuture.push(previous);nextPast.pop();}
+    else if(kind==='redo'){nextPast.push(previous);nextFuture.pop();}
+    else if(history){nextPast.push(previous);if(nextPast.length>limit)nextPast.shift();nextFuture=[];}
+    else if(JSON.stringify(previous.state)!==JSON.stringify(candidate))nextFuture=[];
+    const before={state,viewState,past,future,cause};
+    state=candidate;viewState=candidateView;past=nextPast;future=nextFuture;cause=kind;
+    const shown=paint(); // A render failure is NOT a failed mutation.
+    let saved=false;
+    if(persist&&key&&backend){
+     let raw=null;
+     try{
+      raw=backend.getItem(key);backend.setItem(key,JSON.stringify(candidate));
+      if(flush)await flush();else if(((__bq0 = root.BYVE) == null ? void 0 : (__bq1 = __bq0.storage) == null ? void 0 : __bq1.flush))await root.BYVE.storage.flush();
+     }catch(error){
+      try{if(raw===null)backend.removeItem(key);else backend.setItem(key,raw);}catch (__bqe2) {}
+      state=before.state;viewState=before.viewState;past=before.past;future=before.future;cause=before.cause;paint();
+      throw error;
+     }
+     saved=true;
+    }
+    return {applied:true,saved,...shown};
+   }catch(e){return {applied:false,saved:false,phase:'commit',error:String(e.message||e)};}
+   finally{busy=false;}
+  }
+  const model={
+   bindHistoryControls:({undo,redo,target=root.document})=>{
+    if(!(undo == null ? void 0 : undo.addEventListener)||!(redo == null ? void 0 : redo.addEventListener))throw Error('history_controls_missing');
+    void 0, (historyControls == null ? void 0 : historyControls.dispose());
+    const back=()=>model.undo(),forward=()=>model.redo();
+    const keys=e=>{
+var __bq3, __bq4;
+if(e.defaultPrevented||e.isComposing||((__bq3 = e.target) == null ? void 0 : (__bq4 = __bq3.closest) == null ? void 0 : __bq4.call(__bq3, 'input,textarea,[contenteditable="true"]')))return;const k=String(e.key).toLowerCase();if((e.metaKey||e.ctrlKey)&&(k==='z'||k==='y')){e.preventDefault();if(k==='y'||e.shiftKey)forward();else back();}};
+    undo.addEventListener('click',back);redo.addEventListener('click',forward);void 0, (target == null ? void 0 : target.addEventListener('keydown', keys));
+    const dispose=()=>{undo.removeEventListener('click',back);redo.removeEventListener('click',forward);void 0, (target == null ? void 0 : target.removeEventListener('keydown', keys));};
+    historyControls={undo,redo,dispose};syncHistory();return dispose;
+   },
+   read:()=>copy(state),readView:()=>copy(viewState),change,
+   origin:()=>restored?'storage':'initial',
+   setView:update=>{
+    if(busy)return {applied:false,phase:'busy'};
+    try{const candidate=copy(typeof update==='function'?update(copy(viewState),copy(state)):update);viewState=validView(candidate,state);cause='view';return {applied:true,saved:false,...paint()};}
+    catch(e){return {applied:false,phase:'view',error:String(e.message||e)};}
+   },
+   preview:(next,nextView=viewState)=>paint(valid(copy(next)),validView(copy(nextView),next)), repaint:()=>paint(),
+   undo:()=>past.length?change(()=>copy(past[past.length-1].state),{view:past[past.length-1].view},'undo'):Promise.resolve({applied:false,phase:'empty'}),
+   redo:()=>future.length?change(()=>copy(future[future.length-1].state),{view:future[future.length-1].view},'redo'):Promise.resolve({applied:false,phase:'empty'}),
+   history:()=>({undo:past.length,redo:future.length}),
+   save:()=>change(()=>copy(state),{history:false}),
+   restore:(raw,nextView=view)=>change(()=>typeof raw==='string'?JSON.parse(raw):copy(raw),{view:nextView},'restore')
+  };
+  return model;
+ }
+ const actionBindings=new WeakMap();
+ function bindActions(container,actions,{onError}={}){
+var __bq5;
+
+  if(!(container == null ? void 0 : container.addEventListener)||typeof onError!=='function')throw Error('action_binding_configuration_required');
+  void 0, ((__bq5 = actionBindings.get(container)) == null ? void 0 : __bq5());
+  const click=event=>{
+var __bq6, __bq7;
+const control=((__bq6 = event.target) == null ? void 0 : (__bq7 = __bq6.closest) == null ? void 0 : __bq7.call(__bq6, '[data-action]'));if(!control||!container.contains(control)||control.disabled)return;const name=control.getAttribute('data-action');try{if(typeof actions[name]!=='function')throw Error('action_unbound:'+name);const result=actions[name](event,control);if(result&&typeof result.then==='function')result.catch(onError);}catch(error){onError(error);}};
+  container.addEventListener('click',click);const dispose=()=>container.removeEventListener('click',click);actionBindings.set(container,dispose);return dispose;
+ }
+ function advanceRecipe(process,input,output,recipe,seconds){
+  const entries=v=>Object.entries(v||{});
+  if(!Number.isFinite(seconds)||seconds<0||!Number.isFinite(recipe.duration)||recipe.duration<=0||!Number.isFinite(process.remaining)||process.remaining<0)throw Error('invalid_process_time');
+  for(const [,n] of [...entries(input),...entries(output),...entries(recipe.inputs),...entries(recipe.outputs)])if(!Number.isFinite(n)||n<0)throw Error('invalid_resource_quantity');
+  let left=seconds,completed=0,iterations=0;
+  while(left>1e-9){
+   if(++iterations>10000)throw Error('process_step_too_large');
+   if(process.remaining<=1e-9){
+    if(entries(recipe.inputs).some(([k,n])=>(input[k]||0)<n))break;
+    for(const [k,n] of entries(recipe.inputs))input[k]=(input[k]||0)-n;
+    process.remaining=recipe.duration;
+   }
+   const used=Math.min(left,process.remaining);left-=used;process.remaining-=used;
+   if(process.remaining<=1e-9){process.remaining=0;for(const [k,n] of entries(recipe.outputs))output[k]=(output[k]||0)+n;completed++;}
+  }
+  return {completed,unusedSeconds:left};
+ }
+ root.ByveAppRuntime=Object.freeze({version:4,createModel,copy,bindActions,advanceRecipe,
+  snapDelta:(dx,dy,grid=0)=>{if(![dx,dy,grid].every(Number.isFinite)||grid<0)throw Error('invalid_drag_delta');return grid?{dx:Math.round(dx/grid)*grid,dy:Math.round(dy/grid)*grid}:{dx,dy};},
+  escapeHtml:value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+  selectForDrag:(selected,id)=>Array.from(new Set(selected)).includes(id)?Array.from(new Set(selected)):[id],
+  snapshotIds:ids=>Array.from(new Set(ids))
+ });
+})(typeof globalThis!=="undefined"?globalThis:window);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6848E8">
+<title>Ценолов</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f5f6fb;--card:#fff;--text:#1d2030;--muted:#73798d;--line:#e5e7f0;--purple:#6848e8;--blue:#3979ee;--soft:#efedff;--green:#16824b;--red:#c24751;--g:16px;--tab:66px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}@supports not (top:env(safe-area-inset-top)){/*byve-legacy-css*/:root{--sat:0px;--sab:0px}}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overflow:hidden;overflow-wrap:break-word}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+#app{height:100%;max-width:540px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}@supports not (inset:0){/*byve-legacy-css*/#app>*{flex-shrink:0}#app>#app,#app>.page,#app>.action,#app>.search,#app>.chips,#app>.rowmain,#app>.barwrap,#app>.nv,#app>.sheet{flex-shrink:1}}
+.page{flex:1;min-height:0;overflow:auto;padding:calc(var(--sat) + 8px) 0 22px;-webkit-overflow-scrolling:touch}
+[hidden]{display:none!important}
+.topline{display:flex;align-items:center;justify-content:space-between;margin:0 var(--g) 8px;color:var(--muted);font-size:13px}
+.brand{font-weight:850;color:var(--purple);letter-spacing:-.4px}
+.hd{display:flex;align-items:center;gap:10px;margin:8px var(--g) 0}@supports not (inset:0){/*byve-legacy-css*/.hd{gap:0}.hd>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:10px}}
+.hd>div{min-width:0;flex:1}
+h1{font-size:8vw;font-size:clamp(27px,8vw,38px);line-height:1.05;letter-spacing:-1px;margin:0;font-weight:850}
+.sub{margin:5px 0 0;color:var(--muted);font-size:14px}
+.seed{display:flex;align-items:center;gap:8px;margin:10px var(--g) 0;padding:8px 12px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px}@supports not (inset:0){/*byve-legacy-css*/.seed{gap:0}.seed>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:8px}}
+.seed span{flex:1}
+.seed button{color:var(--purple);font-weight:750;text-decoration:underline;padding:6px}
+.hero{margin:14px var(--g) 0;padding:16px;border-radius:20px;background:linear-gradient(130deg,#6848e8,#3979ee);color:#fff;box-shadow:0 5px 0 rgba(48,50,105,.14)}
+.hero h2{font-size:19px;margin:0 0 4px}
+.hero p{margin:0 0 14px;font-size:13px;opacity:.9}
+.actions{display:flex;gap:9px}@supports not (inset:0){/*byve-legacy-css*/.actions{gap:0}.actions>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:9px}}
+.action{flex:1;min-height:46px;border-radius:13px;background:#fff;color:#4932b6;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;text-align:center}@supports not (inset:0){/*byve-legacy-css*/.action{gap:0}.action>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:7px}}
+.action.alt{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:white}
+.searchrow{display:flex;gap:8px;margin:12px var(--g) 0}@supports not (inset:0){/*byve-legacy-css*/.searchrow{gap:0}.searchrow>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:8px}}
+.search{flex:1;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;outline:none}
+.search:focus{border-color:var(--purple)}
+.btn{min-height:44px;padding:0 15px;border-radius:13px;background:var(--purple);color:#fff;font-weight:750}
+.btn.light{background:#efedff;color:#533bc1}
+.btn.small{min-height:36px;padding:0 11px;font-size:13px}
+.summary{margin:13px var(--g) 0;color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px var(--g) 2px;scrollbar-width:none}@supports not (inset:0){/*byve-legacy-css*/.chips{gap:0}.chips>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:8px}}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid #d7d2f8;border-radius:20px;padding:8px 13px;color:#5141a5;background:transparent;font-weight:750;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:11px;gap:11px;margin:12px var(--g) 0}
+.card{background:#fff;border-radius:17px;padding:13px;box-shadow:0 3px 0 rgba(34,38,61,.09);min-width:0}
+.cardtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}@supports not (inset:0){/*byve-legacy-css*/.cardtop{gap:0}.cardtop>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:8px}}
+.card h3{font-size:16px;line-height:1.2;margin:0;overflow:hidden;text-overflow:ellipsis}
+.category{color:var(--muted);font-size:12px;margin-top:4px}
+.heart{color:#a2a6b4;font-size:22px;line-height:1;padding:0 2px}
+.heart.on{color:#e74e75}
+.price{font-size:27px;line-height:1;font-weight:850;letter-spacing:-.7px;margin-top:12px;white-space:nowrap}
+.price small{font-size:13px;font-weight:650;letter-spacing:0}
+.store{font-size:12px;color:var(--muted);margin-top:6px}
+.total{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #eff0f5;font-size:12px}@supports not (inset:0){/*byve-legacy-css*/.total{gap:0}.total>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:5px}}
+.total b{color:var(--purple);font-size:15px;white-space:nowrap}
+.badge{display:inline-block;border-radius:7px;padding:4px 7px;background:#fff2d9;color:#815300;font-size:10px;font-weight:800;margin-top:9px}
+.cardbuttons{display:flex;gap:7px;margin-top:10px}@supports not (inset:0){/*byve-legacy-css*/.cardbuttons{gap:0}.cardbuttons>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:7px}}
+.cardbuttons button{flex:1;min-width:0}
+.note{margin:14px var(--g) 4px;color:var(--muted);font-size:12px;line-height:1.5}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px var(--g) 9px}@supports not (inset:0){/*byve-legacy-css*/.sec{gap:0}.sec>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:8px}}
+.sec h2{font-size:19px;margin:0}
+.sec span{font-size:12px;color:var(--muted)}
+.panel{margin:0 var(--g) 10px;padding:14px;border-radius:17px;background:#fff}
+.empty{padding:32px 22px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:5px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eff0f5}@supports not (inset:0){/*byve-legacy-css*/.row{gap:0}.row>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:12px}}
+.row:last-child{border-bottom:0}
+.rowmain{flex:1;min-width:0}
+.rowmain b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowmain small{color:var(--muted)}
+.rowprice{font-weight:850;color:var(--purple);white-space:nowrap}
+.select{height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 10px}
+.fieldlabel{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:11px 0 5px}
+.filters{display:flex;gap:10px;margin:0 var(--g)}@supports not (inset:0){/*byve-legacy-css*/.filters{gap:0}.filters>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:10px}}
+.filters>*{flex:1;min-width:0}
+.chart{height:136px;display:flex;align-items:flex-end;gap:9px;padding:14px 5px 23px;border-bottom:1px solid var(--line)}@supports not (inset:0){/*byve-legacy-css*/.chart{gap:0}.chart>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:9px}}
+.barwrap{flex:1;display:flex;height:100%;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0}@supports not (inset:0){/*byve-legacy-css*/.barwrap{gap:0}.barwrap>:not([hidden]):not(script)~:not([hidden]):not(script){margin-top:5px}}@supports not (inset:0){/*byve-legacy-css*/.barwrap>*{flex-shrink:0}.barwrap>#app,.barwrap>.page,.barwrap>.action,.barwrap>.search,.barwrap>.chips,.barwrap>.rowmain,.barwrap>.barwrap,.barwrap>.nv,.barwrap>.sheet{flex-shrink:1}}
+.bar{width:30px;width:min(30px,80%);min-height:5px;border-radius:7px 7px 2px 2px;background:linear-gradient(#6d58e8,#4b86ed)}
+.barwrap small{font-size:10px;color:var(--muted)}
+.nav{flex:none;height:calc(var(--tab) + var(--sab));padding:7px 7px var(--sab);display:flex;background:#fff;border-top:1px solid var(--line)}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#86899a;border-radius:13px}@supports not (inset:0){/*byve-legacy-css*/.nv{gap:0}.nv>:not([hidden]):not(script)~:not([hidden]):not(script){margin-top:3px}}@supports not (inset:0){/*byve-legacy-css*/.nv>*{flex-shrink:0}.nv>#app,.nv>.page,.nv>.action,.nv>.search,.nv>.chips,.nv>.rowmain,.nv>.barwrap,.nv>.nv,.nv>.sheet{flex-shrink:1}}
+.nv svg{width:22px;height:22px}
+.nv span{font-size:11px;font-weight:700}
+.nv.on{color:var(--purple);background:#f2efff}
+
+.profilehead{display:flex;align-items:center;gap:14px;margin:18px 16px;padding:17px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.avatar{width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7658ed,#4d8bea);color:#fff;font-size:22px;font-weight:800}
+.profilehead h2{font-size:19px;margin:0 0 4px}.profilehead p{font-size:12px;color:var(--muted);margin:0}
+.profilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 16px 14px}
+.profilemetric{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.profilemetric b{display:block;font-size:22px;color:var(--purple)}.profilemetric span{font-size:12px;color:var(--muted)}
+.profilecard{margin:0 16px 12px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.profilecard h3{font-size:15px;margin:0 0 8px}.profilecard p{font-size:13px;color:var(--muted);line-height:1.45;margin:5px 0}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:20;background:#17182b77;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:540px;max-height:88%;overflow:auto;border-radius:24px 24px 0 0;background:#fff;padding:17px 20px calc(18px + var(--sab))}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}@supports not (inset:0){/*byve-legacy-css*/.sheethead{gap:0}.sheethead>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:10px}}
+.sheethead h2{font-size:20px;margin:0}
+.close{width:42px;height:42px;border-radius:50%;background:#f0eff6;font-size:20px}
+.sheet .search{margin:5px 0}
+.sheetactions{display:flex;gap:8px;margin-top:12px}@supports not (inset:0){/*byve-legacy-css*/.sheetactions{gap:0}.sheetactions>:not([hidden]):not(script)~:not([hidden]):not(script){-webkit-margin-start:8px}}
+.sheetactions>*{flex:1}
+.photo{width:100%;max-height:210px;object-fit:contain;border-radius:14px;background:#f3f4f8;margin-top:12px}
+.toast{position:fixed;z-index:40;bottom:calc(var(--tab) + 16px + var(--sab));left:50%;transform:translateX(-50%);background:#22243a;color:white;padding:11px 16px;border-radius:13px;max-width:calc(100% - 30px);font-size:13px;box-shadow:0 5px 20px #0003;width:max-content}.toast button{white-space:nowrap;flex:none}
+.trackbox{margin:12px var(--g);padding:14px;border-radius:17px;background:var(--card);border:1px solid var(--line)}
+.trackbox h2{font-size:18px;margin:0 0 5px}.trackbox p{margin:5px 0;color:var(--muted);font-size:13px}
+.trackprice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:8px;gap:8px;margin:10px 0}
+.trackmetric{min-width:0;padding:10px;border-radius:12px;background:var(--bg)}
+.trackmetric small{display:block;color:var(--muted);font-size:11px}.trackmetric b{display:block;margin-top:3px;overflow-wrap:anywhere}
+.trackhistory{margin-top:9px;border-top:1px solid var(--line)}
+.trackhistory .row{gap:8px;padding:8px 0;font-size:13px}
+.trackcontrols{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}@supports not (inset:0){/*byve-legacy-css*/.trackcontrols{gap:0;-webkit-margin-end:calc(-1 * 7px);margin-bottom:calc(-1 * 7px)}.trackcontrols>:not([hidden]):not(script){margin-bottom:7px;-webkit-margin-end:7px}}.trackcontrols>*{flex:1 1 135px}
+.tracknote{margin:12px var(--g);padding:12px;border-radius:13px;background:var(--soft);color:#5141a5;font-size:12px}
+.trackform{display:grid;grid-gap:8px;gap:8px}.trackform label{font-size:13px;font-weight:700}
+.trackform .search{width:100%;margin:0}.trackform .fieldlabel{margin:3px 0}
+.btn:disabled{opacity:.55;cursor:default}
+@media(max-width:370px){.hero{padding:13px}.action{font-size:12px;padding:7px 5px}.grid{gap:8px}.card{padding:11px}.price{font-size:24px}}
+</style>
+<style data-byve-server-text-safety>input:not([type=number]):not([inputmode=decimal]):not([inputmode=numeric]),textarea,select,[contenteditable]{unicode-bidi:plaintext}</style><style data-byve-server-transient-overlay>:where([class*="toast" i],[class*="snackbar" i],[id*="toast" i],[id*="snackbar" i]){pointer-events:none!important}@supports not (aspect-ratio:1/1){/*byve-legacy-css*/[class*="toast" i],[class*="snackbar" i],[id*="toast" i],[id*="snackbar" i]{pointer-events:none!important}}:where([class*="toast" i],[class*="snackbar" i],[id*="toast" i],[id*="snackbar" i]) :where(button,a,input,select,textarea,[role="button"],[data-action]){pointer-events:auto!important}@supports not (aspect-ratio:1/1){/*byve-legacy-css*/[class*="toast" i] button,[class*="toast" i] a,[class*="toast" i] input,[class*="toast" i] select,[class*="toast" i] textarea,[class*="toast" i] [role="button"],[class*="toast" i] [data-action],[class*="snackbar" i] button,[class*="snackbar" i] a,[class*="snackbar" i] input,[class*="snackbar" i] select,[class*="snackbar" i] textarea,[class*="snackbar" i] [role="button"],[class*="snackbar" i] [data-action],[id*="toast" i] button,[id*="toast" i] a,[id*="toast" i] input,[id*="toast" i] select,[id*="toast" i] textarea,[id*="toast" i] [role="button"],[id*="toast" i] [data-action],[id*="snackbar" i] button,[id*="snackbar" i] a,[id*="snackbar" i] input,[id*="snackbar" i] select,[id*="snackbar" i] textarea,[id*="snackbar" i] [role="button"],[id*="snackbar" i] [data-action]{pointer-events:auto!important}}</style><script data-byve-polish>(function(){var s=document,u=innerHeight,c,E=0,x,M={},$=0,N=0;if(window.__byvePolish)return;window.__byvePolish=1;var F="data-bp",m="data-bb",R="data-be",A="data-bk",C="input:not([type]),[type=text],[type=search],[type=email],[type=tel],[type=number]",w="[type=date],[type=time],[type=datetime-local],[type=month],[type=week]",G="form,dialog,[role=dialog],[class*=modal],[class*=sheet]";function b(t){return getComputedStyle(t)}function l(t){return parseFloat(t)||0}function p(t){return t.getBoundingClientRect()}function S(t){var e=p(t),i;return e.width<24||e.height<8?0:(i=b(t),i.visibility!="hidden"&&i.opacity>.1)}function J(t){return!t||/, 0\)$/.test(t)}function q(t){var e=b(t);return{h:p(t).height,bw:e.borderTopWidth,bc:e.borderTopColor,br:e.borderTopLeftRadius,bg:e.backgroundColor,fs:e.fontSize,fw:e.fontWeight,ff:e.fontFamily,c:e.color,pl:e.paddingLeft,pr:e.paddingRight,ap:e.webkitAppearance,d:e.display}}function T(t,e){for(var i=t.querySelectorAll(e),r=0;r<i.length;r++)if(S(i[r]))return q(i[r])}function Q(t){var e=t.closest(G)||s.body,i=T(e,C)||T(s.body,C)||T(s.body,"textarea");return i&&t.tagName!="SELECT"&&i.h>60&&(i.h=0),i}function V(t){var e=t.parentElement;return t.closest("form,label")||t.labels&&t.labels.length||e&&e.querySelector(C+",textarea")}function X(t,e,i){return t.tagName=="SELECT"&&e.ap!="none"||e.h<43?1:i&&(i.h&&i.h<61&&Math.abs(e.h-i.h)>2||e.bw!=i.bw||Math.abs(l(e.br)-l(i.br))>1||e.bg!=i.bg||Math.abs(l(e.fs)-l(i.fs))>.5)}function j(t,e){var i=b(t.parentElement||s.body).color,r=i.match(/[\d.]+/g)||[0,0,0];return e.h=48,e.bw="1px",e.bc="rgba("+r.slice(0,3)+",.28)",e.br=l(e.br)?e.br:"10px",e.fs=Math.max(16,l(e.fs))+"px",e.c=i,e.pl=e.pr="14px",e}function tt(t,e){var i=e>0?e:Math.max(44,Math.round(t.h&&t.h<61?t.h:48)),r=Math.max(l(t.pr),12),a=[e=="k"?"k":i,t.bw,t.bc,t.br,t.bg,t.fs,t.fw,t.ff,t.c,t.pl,t.pr].join("|"),n,o;return M[a]?M[a]:(n=M[a]=++$,o='[data-bp="'+n+'"][data-bp][data-bp]',e=="k"?(c.textContent+=o+"{"+("border-width:"+t.bw+";border-style:solid;border-radius:"+t.br+";background-color:"+t.bg+";color:"+t.c+";").replace(/;/g,"!important;")+"}"+o+":not(:focus){border-color:"+t.bc+"!important}",n):(c.textContent+=o+"{"+("box-sizing:border-box;-webkit-appearance:none;height:"+i+"px;min-height:"+i+"px;border-width:"+t.bw+";border-style:solid;border-radius:"+t.br+";background-color:"+t.bg+";font-size:"+t.fs+";font-weight:"+t.fw+";font-family:"+t.ff+";color:"+t.c+";padding:0 "+t.pr+" 0 "+t.pl+";line-height:normal;").replace(/;/g,"!important;")+"}"+o+":not(:focus){border-color:"+t.bc+"!important}select"+o+"{padding-right:"+(r+22)+"px!important;background:"+t.bg+" no-repeat right "+r+`px center/12px 8px url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='`+t.c+`' stroke-width='1.8'/></svg>")!important;text-overflow:ellipsis}`,n))}function et(t,e,i){var r=p(t).width,a=t.tagName=="SELECT",n=a?Math.max(l(i.pr),12)+22:l(i.pr),o=t.parentElement,d=o&&b(o),g;return r-l(i.pl)-n-2*l(i.bw)<48?"k":(g=o&&[].some.call(o.children,function(f){return f!=t&&f.matches("input,select,textarea,button")&&S(f)}),g&&/flex/.test(d.display)&&!/column/.test(d.flexDirection)&&e.h<43?Math.max(24,Math.round(e.h)):0)}function it(t){var e=b(t),i=t.options&&t.options[t.selectedIndex],r=s.createElement("canvas").getContext("2d"),a,n=t.parentElement;!i||!r||(r.font=e.fontWeight+" "+e.fontSize+" "+e.fontFamily,a=Math.ceil(r.measureText(i.text).width+l(e.paddingLeft)+l(e.paddingRight)+2*l(e.borderLeftWidth)+36),!(p(t).width+1>=a)&&(t.style.setProperty("min-width",Math.min(a,innerWidth-32)+"px"),t.style.setProperty("flex-shrink","0"),n&&/flex/.test(b(n).display)&&n.scrollWidth>n.clientWidth+1&&n.style.setProperty("flex-wrap","wrap")))}function nt(){var t=s.body.querySelectorAll("select:not([multiple]),"+w),e,i,r,a,n,o;for(e=0;e<t.length&&e<400;e++)i=t[e],n=i.tagName=="INPUT",o=i.hasAttribute(F),n&&i.toggleAttribute(R,!i.value),S(i)&&(r=q(i),n&&!i.hasAttribute("data-bd")&&i.setAttribute("data-bd",/inline/.test(r.d)?"i":"b"),!(!o&&!V(i))&&(a=Q(i),(o?a:X(i,r,a))&&(a=a||j(i,r),o||(i.setAttribute(A,et(i,r,a)),i.getAttribute(A)=="k"&&it(i)),i.setAttribute(F,tt(a,i.getAttribute(A))))))}function ot(){var t=s.body.querySelectorAll("*"),e=innerWidth,i=[],r=[],a,n,o,d,g;for(u=innerHeight,a=0;a<t.length&&a<3e3;a++)n=t[a],o=b(n),!(o.position!="fixed"&&!(o.position=="absolute"&&o.bottom!="auto"&&l(o.bottom)<4))&&(d=p(n),!(d.height<24||d.height>u*.35||d.width<e*.5||d.top<u*.45||o.position=="fixed"&&d.bottom<u-2)&&(g=s.elementFromPoint(d.left+d.width/2,Math.min(u-2,d.top+6)),g&&n.contains(g)&&!i.some(function(f){return f.contains(n)})&&i.push(n)));i.forEach(function(f){var y=p(f),B=[],Y=s.scrollingElement;for(b(f).position=="fixed"&&Y.scrollHeight>u+2&&B.push(s.body),a=0;a<t.length&&a<3e3;a++)n=t[a],n.scrollHeight>n.clientHeight+4&&!n.contains(f)&&/auto|scroll/.test(b(n).overflowY)&&(d=p(n),d.bottom>y.top+2&&d.right>y.left&&d.left<y.right&&B.push(n));B.forEach(function(h){if(!(r.indexOf(h)>=0)){r.push(h);for(var v=h==s.body,I=v?{top:-scrollY,bottom:u}:p(h),rt=v?0:h.scrollTop,K=l(h.getAttribute(m)),U=h.hasAttribute(m)?l(h.getAttribute("data-bb0")):l(b(h).paddingBottom),Z=(v?Y.scrollHeight:h.scrollHeight)-K,L=0,H=s.createTreeWalker(h,1),at,P,k,W;n=H.nextNode();)if(!f.contains(n)){if(o=b(n),o.position=="fixed"||o.display=="none"||o.visibility=="hidden"){z(H,n);continue}d=p(n),!(d.width<2||d.height<2||d.height>Z*.9&&n.children.length)&&(P=!n.children.length||n.matches("input,textarea,select,button,img")||(!J(o.backgroundColor)||l(o.borderBottomWidth))&&l(o.paddingBottom)<48,/auto|scroll/.test(o.overflowY)&&n.scrollHeight>n.clientHeight+4&&(P=1,z(H,n)),P&&(L=Math.max(L,d.bottom-I.top+rt)))}W=L+Math.min(I.bottom,u)-y.top+16+(y.bottom>=u-2?N:0),k=W>(v?u:h.clientHeight)?Math.max(0,Math.ceil(W-Z)):0,!(Math.abs(k-K)<2)&&(h.hasAttribute(m)||h.setAttribute("data-bb0",U),h.setAttribute(m,k),h.style.setProperty("padding-bottom",U+k+"px","important"))}})})}function z(t,e){for(t.currentNode=e;t.lastChild(););}function D(){E=0;try{nt()}catch(t){}try{ot()}catch(t){}x&&x.takeRecords()}function O(){E=E||setTimeout(D,120)}function _(){var t=s.createElement("i");c=s.createElement("style"),s.head.appendChild(c),c.textContent="input[data-bd][data-bd]:not([hidden]){display:inline-flex;align-items:center;line-height:normal}input[data-bd=b][data-bd]:not([hidden]){display:flex}[data-bp][data-be]::-webkit-datetime-edit{opacity:.55}:where("+w+")::-webkit-date-and-time-value{text-align:start;margin:0;min-height:1.2em}:where("+w+")::-webkit-datetime-edit{padding:0;line-height:normal}",t.style.cssText="position:fixed;padding-bottom:env(safe-area-inset-bottom)",s.body.appendChild(t),N=l(b(t).paddingBottom),t.remove(),D(),x=new MutationObserver(function(e){for(var i=0,r;r=e[i];i++)if(r.target!=c&&!(r.attributeName=="style"&&r.target.hasAttribute(m)))return O()}),x.observe(s.documentElement,{subtree:!0,childList:!0,attributes:!0,attributeFilter:["class","style","hidden","data-byve-theme"]}),["resize","load","transitionend","change"].forEach(function(e){addEventListener(e,O,!0)}),s.addEventListener("input",function(e){e=e.target,e.matches&&e.matches(w)&&e.toggleAttribute(R,!e.value)},!0)}s.readyState=="loading"?s.addEventListener("DOMContentLoaded",_):_()})();</script></head>
+<body>
+<div id="app">
+<main class="page" id="page"></main>
+<nav class="nav" id="nav">
+<button class="nv on" data-tab="search" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Поиск</span></button>
+<button class="nv" data-tab="recent" aria-label="Недавние"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h14v17l-2.4-1.7-2.4 1.7-2.4-1.7-2.4 1.7L7 19.3 5 21z"/><path d="M8 9h8M8 13h8"/></svg><span>Недавние</span></button>
+<button class="nv" data-tab="favorites" aria-label="Избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11S3.2 13.9 3.2 8.8A4.5 4.5 0 0 1 12 6.4a4.5 4.5 0 0 1 8.8 2.4Z"/></svg><span>Избранное</span></button>
+<button class="nv" data-tab="tracking" aria-label="Отслеживание цен"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg><span>Цены</span></button>
+<button class="nv" data-tab="profile" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span>Профиль</span></button>
+</nav>
+</div>
+<div id="modal"></div><div id="toast" class="toast" hidden></div>
+<input id="gallery" type="file" accept="image/*" hidden>
+<script>
+(function(){
+const KEY='cenolov_v1';
+const samples=[
+{id:'p1',name:'Беспроводные наушники',category:'Электроника',base:3290,store:'Маркет A',ship:0,variant:'Чёрные · Bluetooth 5.3',analog:'Наушники с шумоподавлением',days:[3890,3690,3490,3290,3390,3290,3290]},
+{id:'p2',name:'Термокружка 450 мл',category:'Дом и кухня',base:890,store:'Маркет B',ship:99,variant:'Стальная · 450 мл',analog:'Термос-кружка 400–500 мл',days:[1190,1090,990,1040,989,990,890]},
+{id:'p3',name:'Настольная лампа LED',category:'Дом и кухня',base:1590,store:'Маркет C',ship:0,variant:'Белая · регулировка яркости',analog:'Светодиодная лампа с USB',days:[1790,1690,1590,1490,1590,1590,1590]},
+{id:'p4',name:'Рюкзак городской',category:'Аксессуары',base:2490,store:'Маркет A',ship:149,variant:'Синий · 20 л',analog:'Повседневный рюкзак 18–22 л',days:[2990,2790,2690,2490,2590,2490,2490]},
+{id:'p5',name:'Бутылка для воды',category:'Спорт',base:590,store:'Маркет B',ship:0,variant:'Прозрачная · 700 мл',analog:'Спортивная бутылка 600–800 мл',days:[790,690,650,590,590,620,590]},
+{id:'p6',name:'Зарядное устройство USB‑C',category:'Электроника',base:1290,store:'Маркет C',ship:99,variant:'Белое · 30 Вт',analog:'Адаптер USB‑C 30 Вт',days:[1590,1490,1390,1290,1390,1290,1290]}
+];
+let storageError=null,saving=false;
+let state=load(),tab='search',filter='Все',query='',photoUrl='',photoAsset='',sheet=null,sortLow=true,toastTimer=null;
+function emptyState(){return{products:samples.map(x=>({...x,favorite:false,history:[]})),recent:['p1','p2','p3','p4','p5','p6'],filters:{max:'',delivery:false},seed:true,notificationsEnabled:false,profile:{name:''},purchases:[]}}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw===null)return emptyState();const d=JSON.parse(raw);if(!d||!Array.isArray(d.products))throw Error('Неверный формат сохранённых товаров');for(const x of d.products){if(!x||typeof x.id!=='string'||typeof x.name!=='string'||!Number.isFinite(x.base)||!Number.isFinite(x.ship)||typeof x.category!=='string')throw Error('Повреждена запись товара');if(x.tracking!==undefined&&x.tracking!==null&&(!Array.isArray(x.tracking.history)||!Number.isFinite(x.tracking.baseline)))throw Error('Повреждена запись отслеживания')}if(d.recent!==undefined&&!Array.isArray(d.recent))throw Error('Неверный список недавних товаров');if(d.filters!==undefined&&(!d.filters||typeof d.filters!=='object'))throw Error('Неверные фильтры');return{...d,recent:Array.isArray(d.recent)?d.recent:[],filters:d.filters||{max:'',delivery:false},notificationsEnabled:d.notificationsEnabled===true,profile:d.profile&&typeof d.profile==='object'?{name:typeof d.profile.name==='string'?d.profile.name.slice(0,40):''}:{name:''},purchases:Array.isArray(d.purchases)?d.purchases.filter(v=>v&&typeof v.name==='string'&&Number.isFinite(v.baseline)&&Number.isFinite(v.paid)&&Number.isFinite(v.at)).slice(-500):[]}}catch(e){storageError=e;return emptyState()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return new Intl.NumberFormat('ru-RU').format(n)+' ₽'}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2600)}
+function product(id){return state.products.find(x=>x.id===id)}
+function render(){document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));let p=document.getElementById('page');if(storageError){p.innerHTML='<div class="topline"><span class="brand">Ценолов</span><span>Восстановление</span></div><div class="empty"><b>Не удалось прочитать сохранённые данные</b>'+esc(storageError.message||'Ошибка чтения')+'<p>Данные не изменены. Закройте и откройте приложение снова после восстановления хранилища.</p><button class="btn" data-action="reloadData">Повторить чтение</button></div>';bindPage();return}p.innerHTML=tab==='search'?searchPage():tab==='recent'?listPage('recent'):tab==='favorites'?listPage('favorites'):tab==='profile'?profilePage():trackingPage();bindPage()}
+function profilePage(){
+const name=(state.profile&&state.profile.name||'').trim();
+const initials=name?name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase():'Ц';
+const favorites=state.products.filter(x=>x.favorite).length;
+const tracked=state.products.filter(x=>x.tracking&&x.tracking.enabled).length;
+const purchases=Array.isArray(state.purchases)?state.purchases:[];
+const savedTotal=purchases.reduce((sum,v)=>sum+Math.max(0,v.baseline-v.paid),0);
+const monthStart=new Date();monthStart.setDate(1);monthStart.setHours(0,0,0,0);
+const savedMonth=purchases.filter(v=>v.at>=monthStart.getTime()).reduce((sum,v)=>sum+Math.max(0,v.baseline-v.paid),0);
+const notices=state.notificationsEnabled?'Включены в приложении':'Выключены';
+const history=state.products.flatMap(x=>{
+const h=x.tracking&&Array.isArray(x.tracking.history)?x.tracking.history:[];
+return h.filter(v=>v&&Number.isFinite(v.price)&&Number.isFinite(v.at)).map((v,i)=>({name:x.name,id:x.id,price:v.price,at:v.at,previous:i?h[i-1].price:null}));
+}).sort((a,b)=>b.at-a.at).slice(0,12);
+const historyHtml=history.length?history.map(v=>{
+const change=v.previous!==null&&Number.isFinite(v.previous)?(v.price-v.previous):null;
+const changeText=change===null?'Первое наблюдение':(change<0?'Снижение на ':'Изменение на ')+money(Math.abs(change));
+return '<div class="row"><div class="rowmain"><b>'+esc(v.name)+'</b><small>'+new Date(v.at).toLocaleString('ru-RU')+' · '+esc(changeText)+'</small></div><div class="rowprice">'+money(v.price)+'</div></div>';
+}).join(''):'<div class="empty"><b>История пока пуста</b>Добавьте товар в отслеживание и вручную внесите новую цену — записи появятся здесь.</div>';
+return '<div class="topline"><span class="brand">Ценолов</span><span>Личный раздел</span></div>'+
+'<div class="hd"><div><h1>Профиль</h1><p>Ваши данные и настройки приложения</p></div></div>'+
+'<section class="profilehead"><div class="avatar">'+esc(initials)+'</div><div style="min-width:0;flex:1"><h2>'+esc(name||'Мой профиль')+'</h2><p>Личный профиль на этом устройстве</p></div><button class="btn light small" data-action="editProfile">Изменить</button></section>'+
+'<div class="profilegrid"><div class="profilemetric"><b>'+favorites+'</b><span>Товаров в избранном</span></div><div class="profilemetric"><b>'+tracked+'</b><span>Активных отслеживаний</span></div></div>'+
+'<section class="profilecard"><h3>Моя экономия</h3><div class="profilegrid" style="margin:10px 0 0"><div class="profilemetric"><b>'+money(savedTotal)+'</b><span>Сэкономлено всего</span></div><div class="profilemetric"><b>'+money(savedMonth)+'</b><span>В этом месяце</span></div></div><p>Учитываются покупки, которые вы отметили в приложении. Экономия считается относительно цены на момент начала отслеживания товара или его демонстрационной цены, если отслеживание не было настроено.</p><p>Отмечено покупок: '+purchases.length+'</p></section>'+
+'<section class="profilecard"><h3>История изменения цен</h3><p>Последние ручные наблюдения по товарам, которые вы отслеживаете.</p>'+historyHtml+'<p class="note">История пополняется только после ручного ввода цены. Автоматического сбора цен из магазинов пока нет.</p><button class="btn light small" data-action="goTracking">Открыть отслеживание цен</button></section>'+
+'<section class="profilecard"><h3>Пригласить друга</h3><p>Поделитесь приложением «Ценолов».</p><button class="btn" data-action="shareApp">Поделиться приложением</button></section>'+
+'<section class="profilecard"><h3>Уведомления</h3><p>'+notices+'</p><button class="btn light small" data-action="toggleNotifications">'+(state.notificationsEnabled?'Выключить уведомления':'Включить уведомления')+'</button></section>'+
+'<section class="profilecard"><h3>Мои данные</h3><p>Имя хранится только в памяти приложения на этом телефоне. Регистрация, номер телефона и пароль не требуются.</p><p>Избранное и отслеживание также сохраняются локально на устройстве.</p></section>'+
+'<section class="profilecard"><h3>О приложении</h3><p>Ценолов — демонстрационный прототип. Цены и магазины в примерах не являются актуальными предложениями Wildberries, Ozon или Яндекс Маркета. Автоматическая проверка реальных цен пока не подключена.</p></section>';
+}
+async function shareContent(kind,x){
+const baseUrl=location.href.split('#')[0];
+const isHosted=location.protocol==='http:'||location.protocol==='https:';
+const url=isHosted?baseUrl+(kind==='product'?'#product='+encodeURIComponent(x.id):''):'';
+const title=kind==='product'?'Товар в Ценолове: '+x.name:'Ценолов — найди товар дешевле!';
+const text=kind==='product'?x.name+' — демонстрационная цена '+money(x.base+x.ship)+'. Посмотри в приложении «Ценолов».':'Попробуй приложение «Ценолов» — поиск товаров и сравнение цен.';
+try{
+if(navigator.share){await navigator.share({title,text,...(url?{url}:{})});return}
+if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText((text+' '+url).trim());toast(url?'Ссылка скопирована':'Текст скопирован. Опубликуйте приложение, чтобы делиться ссылкой');return}
+}catch(err){if(err&&err.name==='AbortError')return}
+toast(isHosted?'Не удалось открыть меню отправки':'Сначала опубликуйте приложение в интернете — тогда появится ссылка для друзей');
+}
+function showPurchaseForm(x){
+const baseline=x.tracking&&Number.isFinite(x.tracking.baseline)?x.tracking.baseline:x.base+x.ship;
+showModal('Отметить покупку','<div class="trackform"><p class="sub">'+esc(x.name)+'</p><p>Цена для сравнения: <b>'+money(baseline)+'</b></p><label for="purchasePrice">За сколько вы купили товар, ₽</label><input class="search" id="purchasePrice" type="number" min="0.01" step="any" placeholder="Введите цену покупки"><input id="purchaseId" type="hidden" value="'+esc(x.id)+'"><p>Экономия будет рассчитана по разнице с ценой на момент начала отслеживания или с текущей демонстрационной ценой.</p></div>','<div class="sheetactions"><button class="btn light" data-close>Отмена</button><button class="btn" data-modal-action="savePurchase">Сохранить покупку</button></div>');
+}
+function showProfileEditor(){
+const name=state.profile&&state.profile.name||'';
+showModal('Мой профиль','<label class="fieldlabel" for="profileName">Как к вам обращаться?</label><input class="search" id="profileName" type="text" maxlength="40" placeholder="Введите имя" value="'+esc(name)+'"><p class="note">Имя сохранится только на этом устройстве. Регистрация не нужна.</p>','<div class="sheetactions"><button class="btn light" data-close>Отмена</button><button class="btn" data-modal-action="saveProfile">Сохранить</button></div>');
+}
+function searchPage(){
+let arr=state.products.filter(x=>(filter==='Все'||x.category===filter)&&(!query||x.name.toLowerCase().includes(query.toLowerCase())||x.category.toLowerCase().includes(query.toLowerCase()))&&(!state.filters.max||x.base+x.ship<=Number(state.filters.max))&&(!state.filters.delivery||x.ship===0));
+if(sortLow)arr.sort((a,b)=>a.base+a.ship-b.base-b.ship);
+let cats=['Все',...new Set(state.products.map(x=>x.category))];
+return '<div class="topline"><span class="brand">Ценолов</span><span>Демо-поиск</span></div>'+
+(state.seed?'<div class="seed"><span>Примеры товаров и цен — демонстрационные</span><button data-action="clearSeed">Очистить</button></div>':'')+
+'<div class="hd"><div><h1>Найди выгоднее</h1><p>Сфотографируй — найди дешевле!</p></div></div>'+
+'<section class="hero"><h2>Поиск по фото</h2><p>Выберите изображение или сделайте снимок — покажем демонстрационные аналоги.</p><div class="actions"><button class="action" data-action="camera">◎ Сфотографировать товар</button><button class="action alt" data-action="gallery">▧ Выбрать фото</button></div></section>'+
+(photoUrl?'<div style="margin:10px 16px"><img class="photo" src="'+photoUrl+'" alt="Выбранный товар"><div class="sheetactions"><button class="btn" data-action="recognize">Распознать товар</button><button class="btn light" data-action="removePhoto">Убрать фото</button></div><div class="note">Распознавание — демонстрационное. Реальные магазины не подключены.</div></div>':'')+
+'<div class="searchrow"><input class="search" id="query" type="search" placeholder="Название товара" value="'+esc(query)+'"><button class="btn" data-action="filters">Фильтры</button></div>'+
+'<div class="summary">'+arr.length+' демонстрационных предложений · '+(sortLow?'сначала дешевле':'исходный порядок')+'</div>'+
+'<div class="chips">'+cats.map(c=>'<button class="chip '+(filter===c?'on':'')+'" data-action="category" data-value="'+esc(c)+'">'+esc(c)+'</button>').join('')+'<button class="chip" data-action="sort">⇅ '+(sortLow?'Дешевле':'Сортировка')+'</button></div>'+
+'<div class="grid">'+(arr.length?arr.map(card).join(''):'<div class="empty" style="grid-column:1/-1"><b>Ничего не найдено</b>Измените запрос или фильтры.</div>')+'</div>'+
+'<p class="note">Все товары, цены, доставка и магазины на экране — демонстрационные данные. Предложения не получены от Wildberries, Ozon или Яндекс Маркета. Покупка и переход в магазин недоступны в прототипе.</p>';
+}
+function card(x){let total=x.base+x.ship,t=x.tracking;let trackButton=tab==='favorites'?'<button class="btn small '+(t?'light':'')+'" style="width:100%;margin-top:7px" data-action="track" data-id="'+esc(x.id)+'" aria-label="'+(t?'Изменить отслеживание цены товара ':'Отслеживать цену товара ')+esc(x.name)+'">'+(t?'Настроить отслеживание':'Отслеживать цену')+'</button>':'';return '<article class="card"><div class="cardtop"><div style="min-width:0"><h3>'+esc(x.name)+'</h3><div class="category">'+esc(x.category)+'</div></div><button class="heart '+(x.favorite?'on':'')+'" data-action="favorite" data-id="'+esc(x.id)+'" aria-label="'+(x.favorite?'Убрать из избранного: ':'Добавить в избранное: ')+esc(x.name)+'">'+(x.favorite?'♥':'♡')+'</button></div><div class="price">'+money(x.base)+'</div><div class="store">'+esc(x.store)+' · демо</div><div class="total"><span>Доставка '+(x.ship?'':'бесплатно')+'</span><b>'+money(total)+'</b></div><div class="badge">ДЕМО-ПРЕДЛОЖЕНИЕ</div><div class="cardbuttons"><button class="btn small light" data-action="analogs" data-id="'+esc(x.id)+'">Аналоги</button><button class="btn small light" data-action="variants" data-id="'+esc(x.id)+'">Варианты</button></div><button class="btn small" style="width:100%;margin-top:7px" data-action="dynamics" data-id="'+esc(x.id)+'">Динамика цены</button>'+trackButton+'<div class="cardbuttons"><button class="btn small light" data-action="shareProduct" data-id="'+esc(x.id)+'">Поделиться</button><button class="btn small light" data-action="markPurchase" data-id="'+esc(x.id)+'">Я купил</button></div></article>'}
+function listPage(kind){let ids=kind==='recent'?state.recent:state.products.filter(x=>x.favorite).map(x=>x.id);let title=kind==='recent'?'Недавние':'Избранное';let items=ids.map(product).filter(Boolean);return '<div class="topline"><span class="brand">Ценолов</span><span>Демо-поиск</span></div><div class="hd"><div><h1>'+title+'</h1><p>'+(kind==='recent'?'Ваши последние просмотры':'Сохранённые товары')+'</p></div></div><div class="summary">'+items.length+' товаров</div><div class="grid">'+(items.length?items.map(card).join(''):'<div class="empty" style="grid-column:1/-1"><b>'+(kind==='recent'?'Пока нет недавних товаров':'Пока нет избранного')+'</b>'+(kind==='recent'?'Начните поиск или выберите фото.':'Нажмите ♡ на карточке товара, чтобы сохранить его.')+'<button class="btn" style="margin-top:14px" data-action="goSearch">К поиску</button></div>')+'</div><p class="note">Цены и предложения демонстрационные. Покупка не выполняется.</p>'}
+function bindPage(){document.getElementById('page').onclick=handle;let q=document.getElementById('query');if(q)q.addEventListener('input',e=>{query=e.target.value;renderKeepFocus()});}
+function renderKeepFocus(){let el=document.getElementById('query');if(!el)return;let a=el.selectionStart,b=el.selectionEnd;let p=document.getElementById('page');p.innerHTML=searchPage();bindPage();let n=document.getElementById('query');if(n){n.focus();try{n.setSelectionRange(a,b)}catch(e){}}}
+async function handle(e){let b=e.target.closest('[data-action]');if(!b)return;let a=b.dataset.action,id=b.dataset.id,x=id&&product(id);if(storageError){if(a==='reloadData')location.reload();return}if(a==='track'&&x){showTrackSetup(x);return}if(a==='updatePrice'&&x){showPriceUpdate(x);return}if(a==='stopTracking'&&x){let next=copyState();next.products.find(z=>z.id===id).tracking.enabled=false;await persistState(next,'Отслеживание приостановлено');return}if(a==='removeTracking'&&x){let next=copyState();next.products.find(z=>z.id===id).tracking=null;await persistState(next,'Товар удалён из отслеживания');return}if(a==='retryNotice'&&x){await sendPriceNotice(x);return}if(a==='toggleNotifications'){let next=copyState();next.notificationsEnabled=!next.notificationsEnabled;await persistState(next,next.notificationsEnabled?'Уведомления включены в приложении':'Уведомления выключены');return}
+if(a==='editProfile'){showProfileEditor();return}
+if(a==='shareApp'){await shareContent('app');return}
+if(a==='shareProduct'&&x){await shareContent('product',x);return}
+if(a==='markPurchase'&&x){showPurchaseForm(x);return}
+if(a==='clearSeed'){state.products=[];state.recent=[];state.seed=false;save();render();return}
+if(a==='category'){filter=b.dataset.value;render();return}
+if(a==='sort'){sortLow=!sortLow;render();return}
+if(a==='favorite'&&x){x.favorite=!x.favorite;save();render();return}
+if(a==='goSearch'){tab='search';render();return}if(a==='goFavorites'){tab='favorites';render();return}if(a==='goTracking'){tab='tracking';render();return}
+if(a==='gallery'){document.getElementById('gallery').click();return}
+if(a==='camera'){try{let r=await BYVE.invoke('camera.capture',{});photoAsset=r.data.assetId;photoUrl=r.data.previewDataUrl||'';render()}catch(err){toast(err.message||'Не удалось сделать снимок');}return}
+if(a==='removePhoto'){photoUrl='';photoAsset='';render();return}
+if(a==='recognize'){if(!photoAsset){toast('Сначала сделайте фото или выберите изображение');return}try{let r=await BYVE.invoke('image.analyze',{assetId:photoAsset,features:['labels','subject']});let labels=(r.data.labels||[]).map(z=>z.text).slice(0,4).join(', ');toast(labels?'Подсказки распознавания: '+labels:'Не удалось распознать. Можно искать по названию.')}catch(err){toast(err.message||'Распознавание недоступно');}return}
+if(a==='filters'){showFilters();return}
+if(a==='analogs'&&x){state.recent=[x.id,...state.recent.filter(z=>z!==x.id)].slice(0,30);save();showAnalogs(x);return}
+if(a==='variants'&&x){state.recent=[x.id,...state.recent.filter(z=>z!==x.id)].slice(0,30);save();showVariants(x);return}
+if(a==='dynamics'&&x){state.recent=[x.id,...state.recent.filter(z=>z!==x.id)].slice(0,30);save();showDynamics(x);return}
+}
+document.getElementById('nav').onclick=e=>{let b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}};
+document.getElementById('gallery').onchange=e=>{let f=e.target.files&&e.target.files[0];if(f){photoUrl=URL.createObjectURL(f);photoAsset='';render();toast('Фото выбрано. Для распознавания используйте фото из приложения.')}e.target.value=''};
+function showModal(title,body,foot){let m=document.getElementById('modal');m.innerHTML='<div class="ov" data-close><section class="sheet"><div class="sheethead"><h2>'+title+'</h2><button type="button" class="close" data-close aria-label="Закрыть">×</button></div>'+body+(foot||'')+'</section></div>';m.onclick=e=>{if(e.target.hasAttribute('data-close'))m.innerHTML='';let act=e.target.closest('[data-modal-action]');if(act)modalAction(act.dataset.modalAction)}}
+function showFilters(){showModal('Фильтры','<label class="fieldlabel">Максимальная цена с доставкой, ₽</label><input class="search" id="maxPrice" type="number" min="0" placeholder="Без ограничения" value="'+esc(state.filters.max)+'"><label class="fieldlabel"><input id="freeShip" type="checkbox" '+(state.filters.delivery?'checked':'')+'> Только бесплатная доставка</label>','<div class="sheetactions"><button class="btn light" data-modal-action="resetFilters">Сбросить</button><button class="btn" data-modal-action="applyFilters">Показать</button></div>')}
+function modalAction(a){if(a==='savePurchase'){let id=document.getElementById('purchaseId').value,x=product(id),paid=Number(document.getElementById('purchasePrice').value);if(!x||!Number.isFinite(paid)||paid<=0)return toast('Введите цену покупки больше нуля');let next=copyState();next.purchases=Array.isArray(next.purchases)?next.purchases:[];let baseline=x.tracking&&Number.isFinite(x.tracking.baseline)?x.tracking.baseline:x.base+x.ship;next.purchases.push({id:x.id,name:x.name,baseline,paid,at:Date.now()});next.purchases=next.purchases.slice(-500);document.getElementById('modal').innerHTML='';persistState(next,'Покупка сохранена. Статистика экономии обновлена');return}if(a==='saveProfile'){const input=document.getElementById('profileName');if(!input)return;state.profile=state.profile||{name:''};state.profile.name=input.value.trim().slice(0,40);save();document.getElementById('modal').innerHTML='';render();toast('Профиль сохранён на устройстве');return}if(a==='applyTrack'){let id=document.getElementById('trackId').value,x=product(id),mode=document.getElementById('trackMode').value,target=Number(document.getElementById('targetPrice').value);if(!x)return toast('Товар не найден');if(mode==='target'&&(!Number.isFinite(target)||target<=0))return toast('Укажите желаемую цену больше нуля');let next=copyState(),p=next.products.find(z=>z.id===id),current=p.tracking?currentPrice(p):p.base+p.ship;p.tracking=p.tracking||{enabled:true,mode:'target',target:null,baseline:current,history:[{price:current,at:Date.now()}]};p.tracking.enabled=true;p.tracking.mode=mode;p.tracking.target=mode==='target'?target:null;document.getElementById('modal').innerHTML='';persistState(next,'Отслеживание настроено').then(ok=>{let saved=product(id);if(ok&&next.notificationsEnabled&&saved&&saved.tracking&&qualifies(saved.tracking,current)&&!qualifies(p.tracking,current))sendPriceNotice(saved)})}if(a==='saveObservation'){let id=document.getElementById('priceId').value,x=product(id),value=Number(document.getElementById('observedPrice').value);if(!x||!Number.isFinite(value)||value<=0)return toast('Введите цену больше нуля');let before=x.tracking,old=currentPrice(x),next=copyState(),p=next.products.find(z=>z.id===id),t=p.tracking;if(!t)return toast('Отслеживание отключено');let crossed=t.enabled&&next.notificationsEnabled&&!qualifies(t,old)&&qualifies(t,value);t.history.push({price:value,at:Date.now()});t.history=t.history.slice(-60);document.getElementById('modal').innerHTML='';persistState(next,'Цена наблюдения сохранена').then(ok=>{if(ok&&crossed)sendPriceNotice(product(id))})}if(a==='applyFilters'){state.filters.max=document.getElementById('maxPrice').value;state.filters.delivery=document.getElementById('freeShip').checked;save();document.getElementById('modal').innerHTML='';render()}if(a==='resetFilters'){state.filters={max:'',delivery:false};save();document.getElementById('modal').innerHTML='';render()}}
+function showAnalogs(x){let arr=state.products.filter(p=>p.id!==x.id&&(p.category===x.category||p.analog===x.analog)).sort((a,b)=>a.base+a.ship-b.base-b.ship);showModal('Похожие аналоги','<p class="note" style="margin:0 0 10px">Демонстрационные товары в категории «'+esc(x.category)+'». Совпадение не подтверждено магазинами.</p>'+(arr.length?arr.map(p=>'<div class="row"><div class="rowmain"><b>'+esc(p.name)+'</b><small>'+esc(p.analog||p.variant)+'</small></div><div class="rowprice">'+money(p.base+p.ship)+'</div></div>').join(''):'<div class="empty"><b>Аналогов пока нет</b>Добавьте товары в прототип через поиск.</div>'))}
+function showVariants(x){showModal('Варианты товара','<div class="panel" style="margin:0"><b>'+esc(x.name)+'</b><p class="sub">'+esc(x.variant)+'</p><div class="row"><div class="rowmain"><b>Основной вариант</b><small>'+esc(x.store)+' · демо</small></div><div class="rowprice">'+money(x.base+x.ship)+'</div></div><div class="row"><div class="rowmain"><b>Похожий формат</b><small>'+esc(x.analog)+'</small></div><div class="rowprice">'+money(Math.round((x.base+x.ship)*1.12))+'</div></div><div class="row"><div class="rowmain"><b>Бюджетный вариант</b><small>Упрощённая комплектация · демо</small></div><div class="rowprice">'+money(Math.round((x.base+x.ship)*.82))+'</div></div></div><p class="note">Варианты рассчитаны для демонстрации, это не реальные карточки товаров.</p>')}
+function showDynamics(x){let ar=x.days||[x.base];let max=Math.max.apply(null,ar),min=Math.min.apply(null,ar);showModal('Динамика цены','<p class="note" style="margin:0 0 4px">'+esc(x.name)+' · условные данные за 7 дней</p><div class="chart">'+ar.map((v,i)=>'<div class="barwrap"><div class="bar" style="height:'+Math.max(8,Math.round(v/max*100))+'%"></div><small>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i%7]+'</small></div>').join('')+'</div><div class="row"><div class="rowmain"><b>Минимум на графике</b></div><div class="rowprice">'+money(min)+'</div></div><div class="row"><div class="rowmain"><b>Максимум на графике</b></div><div class="rowprice">'+money(max)+'</div></div><p class="note">График демонстрационный и не отражает историю реальных цен.</p>')}
+function copyState(){return JSON.parse(JSON.stringify(state))}
+function currentPrice(x){let h=x.tracking&&x.tracking.history;return h&&h.length?h[h.length-1].price:x.base+x.ship}
+function qualifies(t,price){return t.mode==='any'?price<t.baseline:t.target!==null&&price<=t.target}
+async function persistState(next,message){if(saving)return false;saving=true;let before=state,raw=null;state=next;render();try{raw=localStorage.getItem(KEY);localStorage.setItem(KEY,JSON.stringify(next));if(!window.BYVE||!BYVE.storage||typeof BYVE.storage.flush!=='function')throw Error('Сохранение не подтверждено хранилищем приложения');await BYVE.storage.flush();toast(message);return true}catch(err){state=before;try{if(raw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,raw)}catch(restoreError){toast('Ошибка сохранения и восстановления. Исходные данные сохранены в памяти.')}render();toast(err.message||'Не удалось сохранить. Повторите действие.');return false}finally{saving=false}}
+function showTrackSetup(x){let t=x.tracking;showModal(t?'Настройка отслеживания':'Отслеживать цену','<div class="trackform"><input id="trackId" type="hidden" value="'+esc(x.id)+'"><p class="sub">'+esc(x.name)+' · текущая демо-цена '+money(currentPrice(x))+'</p><label for="trackMode">Условие уведомления</label><select class="search" id="trackMode"><option value="target" '+(!t||t.mode==='target'?'selected':'')+'>При достижении желаемой цены</option><option value="any" '+(t&&t.mode==='any'?'selected':'')+'>При любом снижении от цены начала</option></select><label for="targetPrice">Желаемая цена, ₽</label><input class="search" id="targetPrice" type="number" min="0" step="any" placeholder="Например, 2500" value="'+(t&&t.target!==null?esc(t.target):'')+'"><p>Режим снижения сравнивает ручную проверку с ценой на момент начала отслеживания.</p></div>','<div class="sheetactions"><button class="btn" data-modal-action="applyTrack">Сохранить</button></div>')}
+function showPriceUpdate(x){showModal('Ручная проверка цены','<div class="trackform"><input id="priceId" type="hidden" value="'+esc(x.id)+'"><p class="sub">'+esc(x.name)+' · последняя цена '+money(currentPrice(x))+'</p><label for="observedPrice">Наблюдаемая цена, ₽</label><input class="search" id="observedPrice" type="number" min="0" step="any" placeholder="Введите цену из магазина" required><p>Цена изменится только после вашего ввода; автоматического получения цен нет.</p></div>','<div class="sheetactions"><button class="btn" data-modal-action="saveObservation">Сохранить цену</button></div>')}
+function trackingPage(){let items=state.products.filter(x=>x.tracking);let note='<div class="tracknote">Демонстрационный режим: цены каталога — примеры, источники Wildberries, Ozon и Яндекс Маркета не подключены. Новую цену можно внести вручную. Автоматической проверки и имитации изменения цен нет.</div>';let settings='<div class="trackbox"><h2>Уведомления</h2><p>Разрешение телефона запрашивается системой при первом подходящем ручном обновлении цены.</p><button class="btn '+(state.notificationsEnabled?'light':'')+'" data-action="toggleNotifications" aria-label="'+(state.notificationsEnabled?'Выключить':'Включить')+' уведомления">'+(state.notificationsEnabled?'Выключить уведомления':'Включить уведомления')+'</button></div>';if(!items.length)return '<div class="topline"><span class="brand">Ценолов</span><span>Демо-режим</span></div><div class="hd"><div><h1>Отслеживание цен</h1><p>Ручные наблюдения и уведомления</p></div></div>'+note+settings+'<div class="empty"><b>Пока нет отслеживаемых товаров</b>Добавьте товар из раздела «Избранное».<button class="btn" style="margin-top:14px" data-action="goFavorites">Открыть избранное</button></div>';return '<div class="topline"><span class="brand">Ценолов</span><span>'+items.length+' товаров</span></div><div class="hd"><div><h1>Отслеживание цен</h1><p>Ручные наблюдения и уведомления</p></div></div>'+note+settings+items.map(x=>{let t=x.tracking,now=currentPrice(x),pct=t.baseline>0?Math.max(0,(t.baseline-now)/t.baseline*100):0,threshold=t.mode==='any'?'Любое снижение':money(t.target),history=t.history.slice().reverse().slice(0,8).map(h=>'<div class="row"><div class="rowmain"><b>'+money(h.price)+'</b><small>'+new Date(h.at).toLocaleString('ru-RU')+'</small></div></div>').join('');return '<section class="trackbox"><h2>'+esc(x.name)+'</h2><p>'+esc(x.category)+' · '+(t.enabled?'Отслеживание включено':'Отслеживание приостановлено')+'</p><div class="trackprice"><div class="trackmetric"><small>Текущая цена</small><b>'+money(now)+'</b></div><div class="trackmetric"><small>Желаемая цена</small><b>'+threshold+'</b></div><div class="trackmetric"><small>Снижение от начала</small><b>'+pct.toLocaleString('ru-RU',{maximumFractionDigits:1})+'%</b></div><div class="trackmetric"><small>Цена начала</small><b>'+money(t.baseline)+'</b></div></div><div class="trackcontrols"><button class="btn small" data-action="updatePrice" data-id="'+esc(x.id)+'" aria-label="Внести наблюдаемую цену: '+esc(x.name)+'">Обновить цену вручную</button>'+(state.notificationsEnabled&&t.enabled&&qualifies(t,now)?'<button class="btn small light" data-action="retryNotice" data-id="'+esc(x.id)+'" aria-label="Повторить уведомление о цене: '+esc(x.name)+'">Отправить уведомление</button>':'')+'<button class="btn small light" data-action="stopTracking" data-id="'+esc(x.id)+'" aria-label="'+(t.enabled?'Приостановить':'Возобновить')+' отслеживание: '+esc(x.name)+'">'+(t.enabled?'Приостановить':'Возобновить')+'</button><button class="btn small light" data-action="removeTracking" data-id="'+esc(x.id)+'" aria-label="Удалить из отслеживания: '+esc(x.name)+'">Удалить из отслеживания</button></div><div class="trackhistory"><b>История ручных наблюдений</b>'+history+'</div></section>'}).join('')}
+async function sendPriceNotice(x){if(!x||!x.tracking||!state.notificationsEnabled||!qualifies(x.tracking,currentPrice(x)))return toast('Условие уведомления пока не выполнено');try{await BYVE.invoke('notifications.schedule',{title:'Ценолов: снижение цены',body:x.name+' — '+money(currentPrice(x)),atMillis:Date.now()+1000});toast('Уведомление запланировано на телефоне')}catch(err){toast(err.message||'Не удалось запланировать уведомление')}}
+render();
+try{const shared=new URLSearchParams(location.hash.replace(/^#/,''));const sharedId=shared.get('product');const sharedProduct=sharedId&&product(sharedId);if(sharedProduct){showModal('Товар, которым поделились','<div class="row"><div class="rowmain"><b>'+esc(sharedProduct.name)+'</b><small>'+esc(sharedProduct.category)+' · демонстрационное предложение</small></div><div class="rowprice">'+money(sharedProduct.base+sharedProduct.ship)+'</div></div><p class="note">Это демонстрационная цена из приложения «Ценолов».</p>','<div class="sheetactions"><button class="btn" data-close>Понятно</button></div>');}}catch(e){}
+})();
+</script>
+<script type="application/json" id="byve-origin">{"kind":"app","requestId":"generation-1797709882582325"}</script>
+</body>
+</html>
